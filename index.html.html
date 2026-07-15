@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Visita Técnica – Unique Consultoria</title>
+<style>
+:root{
+  --azul:#1A3557;--azulm:#2563A8;--azulc:#EBF2FB;
+  --verde:#166534;--verdec:#DCFCE7;
+  --verm:#991B1B;--vermc:#FEF2F2;
+  --amar:#92400E;--amarc:#FEF3C7;
+  --cinza:#6B7280;--cinzac:#F3F4F6;
+  --borda:#D1D5DB;--txt:#111827;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#E8EDF4;color:var(--txt);font-size:15px;}
+
+.hdr{background:var(--azul);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.hdr .ico{font-size:26px;}
+.hdr h1{font-size:1.05rem;font-weight:700;line-height:1.3;}
+.hdr p{font-size:0.72rem;opacity:.7;margin-top:2px;}
+.wrap{max-width:840px;margin:0 auto;padding:16px 12px 80px;}
+
+.aviso{background:#FEF9C3;border:1px solid #FDE047;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.82rem;color:#713F12;line-height:1.5;}
+.aviso strong{display:block;margin-bottom:3px;}
+
+.card{background:#fff;border-radius:10px;border:1px solid var(--borda);margin-bottom:16px;overflow:hidden;}
+.chdr{color:#fff;padding:10px 14px;font-weight:700;font-size:0.83rem;display:flex;align-items:center;gap:7px;}
+.chdr.azul{background:var(--azul);}
+.chdr.verde{background:#166534;}
+.chdr.verm{background:#7F1D1D;}
+.chdr.amar{background:#78350F;}
+.chdr.cinza{background:#374151;}
+.chdr.teal{background:#0F766E;}
+.chdr.indigo{background:#3730A3;}
+.chdr .bdg{background:rgba(255,255,255,.2);border-radius:4px;padding:2px 8px;font-size:0.68rem;font-weight:600;margin-left:auto;}
+.cbdy{padding:14px;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+@media(max-width:540px){.g2{grid-template-columns:1fr;}}
+.sp{grid-column:1/-1;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.lbl{font-size:0.68rem;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px;}
+input[type=text],input[type=date],input[type=number],select,textarea{
+  border:1.5px solid var(--borda);border-radius:6px;padding:8px 10px;
+  font-size:0.88rem;font-family:inherit;color:var(--txt);width:100%;background:#fff;
+  -webkit-appearance:none;appearance:none;
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azulm);box-shadow:0 0 0 3px rgba(37,99,168,.1);}
+textarea{resize:vertical;min-height:64px;}
+
+/* CHECKBOXES */
+.cbgroup{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.cboption{display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  background:var(--cinzac);border:1.5px solid var(--borda);border-radius:6px;
+  padding:5px 10px;font-size:0.78rem;transition:all .12s;user-select:none;}
+.cboption input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--azulm);}
+.cboption.sel{background:var(--azulc)!important;border-color:var(--azulm)!important;color:var(--azulm)!important;font-weight:600!important;}
+
+.outros-inp{display:none;margin-top:6px;}
+.outros-inp.show{display:block;}
+
+/* SETOR CARD */
+.setor-card{border:2px solid var(--azulm);border-radius:12px;margin-bottom:18px;overflow:hidden;background:#fff;}
+.setor-card-hdr{background:var(--azul);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.setor-card-hdr h3{font-size:0.88rem;font-weight:700;}
+.setor-rm-btn{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;
+  border-radius:6px;padding:4px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;}
+.setor-card-body{padding:14px;}
+
+/* Subsecção dentro do setor */
+.sub-sec{margin-bottom:14px;}
+.sub-sec-titulo{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--azulm);border-bottom:2px solid var(--azulc);padding-bottom:4px;margin-bottom:8px;}
+
+/* RISCOS dentro do setor */
+.risco-group{margin-bottom:10px;}
+.risco-titulo{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;
+  margin-bottom:5px;padding:3px 8px;border-radius:4px;}
+.rt-fis{background:#DBEAFE;color:#1D4ED8;}
+.rt-qui{background:#FCE7F3;color:#9D174D;}
+.rt-bio{background:#D1FAE5;color:#065F46;}
+.rt-erg{background:#FEF3C7;color:#92400E;}
+.rt-mec{background:#FEE2E2;color:#991B1B;}
+.ragent{display:flex;flex-wrap:wrap;gap:5px;}
+.ragent label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  background:#F9FAFB;border:1.5px solid var(--borda);border-radius:5px;
+  padding:4px 8px;font-size:0.76rem;transition:all .12s;user-select:none;}
+.ragent label input{width:13px;height:13px;cursor:pointer;}
+.ragent label.sel-fis{background:#DBEAFE!important;border-color:#2563EB!important;color:#1D4ED8!important;font-weight:700!important;}
+.ragent label.sel-qui{background:#FCE7F3!important;border-color:#DB2777!important;color:#9D174D!important;font-weight:700!important;}
+.ragent label.sel-bio{background:#D1FAE5!important;border-color:#059669!important;color:#065F46!important;font-weight:700!important;}
+.ragent label.sel-erg{background:#FEF3C7!important;border-color:#D97706!important;color:#92400E!important;font-weight:700!important;}
+.ragent label.sel-mec{background:#FEE2E2!important;border-color:#DC2626!important;color:#991B1B!important;font-weight:700!important;}
+
+/* EPIs */
+.epi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+@media(max-width:500px){.epi-grid{grid-template-columns:1fr;}}
+.epi-item{display:flex;align-items:center;gap:5px;cursor:pointer;
+  background:var(--cinzac);border:1.5px solid var(--borda);border-radius:6px;
+  padding:6px 9px;font-size:0.78rem;transition:all .12s;user-select:none;}
+.epi-item input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--verde);}
+.epi-item.sel{background:var(--verdec)!important;border-color:#16A34A!important;color:var(--verde)!important;font-weight:600!important;}
+
+/* EQUIP TABLE */
+.equip-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.equip-table th{background:var(--azulc);color:var(--azul);font-weight:700;padding:6px 8px;
+  text-align:left;font-size:0.68rem;text-transform:uppercase;letter-spacing:.4px;border:1px solid var(--borda);}
+.equip-table td{padding:5px 7px;border:1px solid var(--borda);vertical-align:middle;}
+
+/* LOGOS */
+.logos-upload{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.logo-slot{border:2px dashed var(--borda);border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:var(--cinzac);}
+.logo-slot.ok{border-style:solid;border-color:var(--azulm);background:#fff;}
+.logo-slot img{max-height:55px;max-width:100%;margin-bottom:5px;display:block;margin-left:auto;margin-right:auto;}
+.logo-slot span{font-size:0.75rem;color:var(--cinza);font-weight:600;display:block;}
+.logo-slot small{font-size:0.68rem;color:var(--cinza);}
+.logo-rm{margin-top:5px;font-size:0.72rem;color:var(--verm);cursor:pointer;font-weight:600;}
+
+/* RESP BOX */
+.resp-box{background:var(--azulc);border:1px solid #BFDBFE;border-radius:8px;padding:11px 12px;grid-column:1/-1;}
+.resp-box .lbl{color:var(--azulm);}
+.resp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+
+/* FOTOS */
+.fotogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px;}
+.fslot{border:2px dashed var(--borda);border-radius:10px;overflow:hidden;background:var(--cinzac);position:relative;}
+.fslot.ok{border:2px solid var(--azulm);background:#fff;}
+.flbl{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 8px;cursor:pointer;text-align:center;gap:4px;min-height:115px;}
+.flbl .ico2{font-size:20px;opacity:.4;}
+.flbl b{font-size:0.7rem;color:var(--cinza);font-weight:600;}
+.flbl small{font-size:0.62rem;color:var(--cinza);}
+.fprev{display:none;flex-direction:column;}
+.fprev img{width:100%;height:115px;object-fit:cover;display:block;}
+.fleg{padding:5px 6px;background:#fff;border-top:1px solid var(--borda);}
+.fleg .fn{font-size:0.6rem;font-weight:700;color:var(--azulm);text-transform:uppercase;margin-bottom:2px;}
+.fleg input{font-size:0.74rem;padding:3px 6px;border:1.5px solid var(--borda);border-radius:4px;width:100%;font-family:inherit;background:#fff;}
+.frm{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;
+  border:none;border-radius:50%;width:22px;height:22px;font-size:12px;
+  cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2;}
+.fslot.ok .frm{display:flex;}
+
+/* BOTÕES */
+.btn-add{background:var(--azulc);border:1.5px solid #BFDBFE;color:var(--azulm);
+  border-radius:7px;padding:9px 16px;font-size:0.83rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{border:none;border-radius:8px;padding:13px 18px;font-size:0.92rem;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:7px;flex:1;
+  justify-content:center;transition:opacity .15s;-webkit-tap-highlight-color:transparent;}
+.btn:active{opacity:.8;}
+.btnp{background:var(--azul);color:#fff;}
+.btns{background:#fff;color:var(--azul);border:2px solid var(--azul);}
+
+#preview-box{display:none;background:#fff;border-radius:10px;border:1px solid var(--borda);padding:16px;margin-bottom:16px;}
+#preview-box h2{color:var(--verde);margin-bottom:6px;font-size:0.95rem;}
+#preview-box p{font-size:0.8rem;color:var(--cinza);margin-bottom:12px;line-height:1.5;}
+
+/* ======= PRINT ======= */
+@media print{
+  body{background:#fff!important;}
+  .hdr,.wrap,.aviso,#btn-area,#preview-box{display:none!important;}
+  #parea{display:block!important;}
+  @page{margin:10mm 12mm 12mm 12mm;}
+  #parea table.phdr-tbl thead{display:table-header-group;}
+  #parea table.phdr-tbl tbody{display:table-row-group;}
+}
+#parea{display:none;font-family:Arial,sans-serif;font-size:9pt;color:#111;}
+
+.pghdr{background:#1A3557;width:100%;margin-bottom:6px;}
+.pghdr-inner{display:flex;align-items:center;gap:10px;padding:5px 12px;}
+.pghdr .plogo{width:52px;height:52px;object-fit:contain;border-radius:5px;background:#fff;flex-shrink:0;padding:2px;}
+.pghdr .pclilogo{width:52px;height:52px;object-fit:contain;border-radius:5px;background:#fff;flex-shrink:0;padding:2px;}
+.pghdr-txt{flex:1;text-align:center;}
+.pghdr-txt h1{color:#fff;font-size:10.5pt;font-weight:bold;margin-bottom:3px;}
+.pghdr-txt .linha1{color:rgba(255,255,255,.92);font-size:7pt;margin-bottom:1px;}
+.pghdr-txt .linha2{color:rgba(255,255,255,.85);font-size:7pt;}
+.pghdr-faixa{background:#2563A8;padding:2px 12px;color:#fff;font-size:6.5pt;font-weight:bold;text-align:right;}
+
+.psec{color:#1A3557;font-weight:bold;font-size:9pt;margin-top:10px;margin-bottom:0;
+  text-transform:uppercase;letter-spacing:.4px;border-left:4px solid #2563A8;
+  padding:4px 8px;background:#EBF2FB;}
+.psec-txt{padding:7px 10px;background:#F9FAFB;border:1px solid #D1D5DB;border-top:none;font-size:8.5pt;line-height:1.6;}
+.pssec{color:#1A3557;font-weight:bold;font-size:8pt;margin-top:7px;margin-bottom:0;
+  text-transform:uppercase;letter-spacing:.3px;border-left:3px solid #60A5FA;
+  padding:3px 7px;background:#F0F7FF;}
+
+.pcmps{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px 10px;background:#F9FAFB;border:1px solid #E5E7EB;border-top:none;}
+.pcmps-1col{grid-template-columns:1fr;}
+.pcmps-3col{grid-template-columns:1fr 1fr 1fr;}
+.pcmp strong{color:#6B7280;font-size:7pt;text-transform:uppercase;display:block;}
+.pcmp span{font-size:8.5pt;}
+
+.ptbl{width:100%;border-collapse:collapse;font-size:8pt;}
+.ptbl th{background:#1A3557;color:#fff;font-weight:bold;padding:5px 7px;border:1px solid #D1D5DB;font-size:7.5pt;text-transform:uppercase;}
+.ptbl td{padding:4px 7px;border:1px solid #D1D5DB;vertical-align:top;}
+.ptbl tr:nth-child(even) td{background:#F9FAFB;}
+
+.p-setor-bloco{border:1.5px solid #2563A8;border-radius:6px;margin:8px 0;overflow:hidden;}
+.p-setor-hdr{background:#1A3557;color:#fff;padding:5px 10px;font-weight:bold;font-size:9pt;}
+.p-setor-body{padding:6px 10px;}
+
+.prisco-tit{font-size:7.5pt;font-weight:bold;text-transform:uppercase;padding:2px 6px;margin-top:3px;display:inline-block;border-radius:3px;}
+.pr-fis{background:#DBEAFE;color:#1D4ED8;}
+.pr-qui{background:#FCE7F3;color:#9D174D;}
+.pr-bio{background:#D1FAE5;color:#065F46;}
+.pr-erg{background:#FEF3C7;color:#92400E;}
+.pr-mec{background:#FEE2E2;color:#991B1B;}
+.prisco-agentes{font-size:8pt;padding:3px 6px 4px;background:#F9FAFB;border-bottom:1px solid #E5E7EB;}
+
+.pfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0;}
+.pfi{border:1px solid #D1D5DB;border-radius:4px;overflow:hidden;}
+.pfi img{width:100%;height:150px;object-fit:cover;display:block;}
+.pfic{padding:5px 7px;background:#F9FAFB;}
+.pfic strong{font-size:7pt;color:#6B7280;text-transform:uppercase;display:block;}
+.pfic span{font-size:8pt;}
+
+.passig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:40px;padding:0 10px;}
+.pline{border-top:1.5px solid #374151;padding-top:6px;text-align:center;}
+.pline p{font-size:8pt;margin-bottom:2px;}
+.pfoot{margin-top:12px;padding:4px 10px;background:#1A3557;color:#fff;font-size:6.5pt;display:flex;justify-content:space-between;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="ico">🔍</div>
+  <div>
+    <h1>Relatório de Visita Técnica</h1>
+    <p>Levantamento de Riscos · Unique Consultoria</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="aviso">
+  <strong>⚠️ Abra pelo link no Safari ou Chrome — não dentro do Claude</strong>
+  Acesse pelo GitHub Pages para usar todas as funcionalidades (fotos, PDF, etc).
+</div>
+
+<!-- LOGOS -->
+<div class="card">
+  <div class="chdr azul">🏷️ Logomarcas</div>
+  <div class="cbdy">
+    <div class="logos-upload">
+      <div class="logo-slot" id="slot-unique">
+        <label style="cursor:pointer;display:block;">
+          <input type="file" accept="image/*" id="inp-logo-unique" style="display:none">
+          <img id="prev-logo-unique" src="" style="display:none;max-height:55px;margin:0 auto 5px;">
+          <span id="txt-logo-unique">🏢 Logo Unique Consultoria</span>
+          <small>Toque para selecionar</small>
+        </label>
+        <div class="logo-rm" id="rm-unique" style="display:none" onclick="remLogo('unique')">✕ Remover</div>
+      </div>
+      <div class="logo-slot" id="slot-cli">
+        <label style="cursor:pointer;display:block;">
+          <input type="file" accept="image/*" id="inp-logo-cli" style="display:none">
+          <img id="prev-logo-cli" src="" style="display:none;max-height:55px;margin:0 auto 5px;">
+          <span id="txt-logo-cli">🏭 Logo do Cliente</span>
+          <small>Toque para selecionar</small>
+        </label>
+        <div class="logo-rm" id="rm-cli" style="display:none" onclick="remLogo('cli')">✕ Remover</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTIFICAÇÃO -->
+<div class="card">
+  <div class="chdr azul">📋 Identificação da Empresa</div>
+  <div class="cbdy">
+    <div class="g2">
+      <div class="fg sp"><label class="lbl">Empresa</label><input id="f_emp" type="text" placeholder="Razão social da empresa"></div>
+      <div class="fg"><label class="lbl">Unidade</label><input id="f_unid" type="text" placeholder="Unidade / filial"></div>
+      <div class="fg"><label class="lbl">Nº de Funcionários</label><input id="f_func" type="number" placeholder="Ex: 25"></div>
+      <div class="fg sp"><label class="lbl">Endereço</label><input id="f_end" type="text" placeholder="Rua, número, bairro, cidade/UF"></div>
+      <div class="fg"><label class="lbl">Data da Visita</label><input id="f_data" type="date"></div>
+      <div class="fg"><label class="lbl">Revisão</label><input id="f_rev" type="text" value="00"></div>
+      <div class="fg sp"><label class="lbl">Nome de quem acompanhou a visita</label><input id="f_acomp" type="text" placeholder="Nome completo"></div>
+      <div class="resp-box">
+        <label class="lbl">👤 Responsável Técnico</label>
+        <input id="f_resp_nome" type="text" value="HUGO LEONARDO MARQUES SANTOS" style="margin-top:6px;font-weight:600;">
+        <div class="resp-row">
+          <input id="f_resp_cargo" type="text" value="TÉCNICO EM SEGURANÇA DO TRABALHO">
+          <input id="f_resp_reg" type="text" value="MTE 0001177 / CREA 2706878657">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONDIÇÕES GERAIS -->
+<div class="card">
+  <div class="chdr verde">🏢 Condições Gerais dos Ambientes</div>
+  <div class="cbdy">
+    <textarea id="f_cond_amb" rows="3" placeholder="Descreva as condições gerais observadas nos ambientes da empresa..."></textarea>
+  </div>
+</div>
+
+<!-- EQUIPAMENTOS DE SEGURANÇA GERAIS -->
+<div class="card">
+  <div class="chdr amar">🧯 Equipamentos de Segurança</div>
+  <div class="cbdy">
+    <div style="overflow-x:auto">
+      <table class="equip-table">
+        <thead><tr>
+          <th>Equipamento</th><th>Existe?</th><th>Qtd / Área m²</th><th>Data de Validade</th><th>Estado de Conservação</th>
+        </tr></thead>
+        <tbody id="equip-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SETORES -->
+<div class="card">
+  <div class="chdr teal">🏭 Setores Avaliados</div>
+  <div class="cbdy">
+    <p style="font-size:0.78rem;color:var(--cinza);margin-bottom:12px">Adicione cada setor da empresa. Para cada setor você preencherá: descrição do ambiente, funções, máquinas/equipamentos, riscos e EPIs.</p>
+    <div id="setores-container"></div>
+    <button class="btn-add" onclick="addSetor()">＋ Adicionar Setor</button>
+  </div>
+</div>
+
+<!-- FOTOS -->
+<div class="card">
+  <div class="chdr cinza">📷 Registro Fotográfico <span class="bdg" id="fbdg">0 / 10</span></div>
+  <div class="cbdy">
+    <p style="font-size:0.78rem;color:var(--cinza);margin-bottom:12px">Até 10 fotos. Toque para selecionar da galeria ou câmera.</p>
+    <div class="fotogrid" id="fotogrid"></div>
+  </div>
+</div>
+
+<!-- OBSERVAÇÕES -->
+<div class="card">
+  <div class="chdr cinza">📝 Observações Gerais</div>
+  <div class="cbdy">
+    <textarea id="f_obs" rows="4" placeholder="Registre observações gerais sobre a visita técnica..."></textarea>
+  </div>
+</div>
+
+<!-- BOTÕES -->
+<div class="btnrow" id="btn-area">
+  <button class="btn btns" onclick="previa()">👁 Pré-visualizar</button>
+  <button class="btn btnp" onclick="gerarPDF()">📄 Gerar PDF</button>
+</div>
+<div id="preview-box">
+  <h2>✅ Relatório pronto!</h2>
+  <p>Toque em <strong>Imprimir / Salvar PDF</strong> e escolha <em>"Salvar como PDF"</em>.</p>
+  <div class="btnrow">
+    <button class="btn btns" onclick="fecharPrevia()">← Editar</button>
+    <button class="btn btnp" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+  </div>
+</div>
+</div>
+<div id="parea"></div>
+
+<script>
+var RESP_NOME  = 'HUGO LEONARDO MARQUES SANTOS';
+var RESP_CARGO = 'TÉCNICO EM SEGURANÇA DO TRABALHO';
+var RESP_REG   = 'MTE 0001177 / CREA 2706878657';
+var logoUnique = null, logoCli = null;
+var fotos = [];
+for(var _i=0;_i<10;_i++) fotos.push({d:null,l:''});
+var setorCount = 0;
+
+// ---- DADOS ----
+var RISCOS = {
+  fis:{label:'Riscos Físicos',cls:'fis',agents:['Ruído','Vibração','Radiação ionizante','Radiação não ionizante','Frio','Calor','Pressões anormais','Umidade']},
+  qui:{label:'Riscos Químicos',cls:'qui',agents:['Poeiras','Fumos','Névoas','Neblinas','Gases','Vapores','Substâncias compostas','Produtos químicos em geral']},
+  bio:{label:'Riscos Biológicos',cls:'bio',agents:['Vírus','Bactérias','Protozoários','Fungos','Parasitas','Bacilos','Vetores','Insetos']},
+  erg:{label:'Riscos Ergonômicos',cls:'erg',agents:['Esforço físico intenso','Levantamento de peso','Postura inadequada','Controle rígido de produtividade','Trabalho noturno','Jornada prolongada','Monotonia/repetitividade','Situação de estresse']},
+  mec:{label:'Riscos Mecânicos / Acidentes',cls:'mec',agents:['Arranjo físico inadequado','Máquinas sem proteção','Ferramentas inadequadas','Iluminação deficiente','Eletricidade','Incêndio/explosão','Armazenamento inadequado','Animais peçonhentos','Queda de nível','Superfícies cortantes/perfurantes']}
+};
+
+var EPI_LIST = [
+  'Capacete','Óculos de segurança','Protetor auricular','Máscara respiratória','Luvas de proteção',
+  'Botina de segurança','Bota impermeável','Avental','Cinto de segurança','Uniforme',
+  'Protetor solar','Mangote','Perneira','Vestimenta impermeável','Colete refletivo',
+  'Protetor facial','Respirador semi-facial','Roupa anti-chamas','Calça impermeável','EPI para trabalho em altura'
+];
+
+var AMB_GRUPOS = [
+  {key:'paredes',  label:'Paredes',   opts:['Alvenaria','Fibrocimento','Metálica','Madeira','Outros']},
+  {key:'divisorias',label:'Divisórias',opts:['Madeira','Drywall','Vidro','Inexiste','Outros']},
+  {key:'cobertura',label:'Cobertura', opts:['Cerâmica','Fibrocimento','Metálica','Laje','Outros']},
+  {key:'forro',    label:'Forro',     opts:['Madeira','Poliestireno/Isopor','Laje','PVC','Inexiste','Outros']},
+  {key:'piso',     label:'Piso',      opts:['Concreto','Cerâmico','Madeira','Vinílico','Outros']},
+  {key:'ventilacao',label:'Ventilação',opts:['Natural','Ar-condicionado','Ventilador/Exaustor','Outros']},
+  {key:'iluminacao',label:'Iluminação',opts:['Natural','LED','Fluorescente','Incandescente','Outros']}
+];
+
+var EQUIPS = ['Área Aproximada (m²)','Extintores','Luminárias de Emergência','Placas de Sinalização','Condições Elétricas','Mangueiras de Incêndio','Kit de Primeiros Socorros'];
+
+// ---- LOGOS ----
+function setupLogos(){
+  ['unique','cli'].forEach(function(t){
+    var inp=document.getElementById('inp-logo-'+t);
+    if(inp) inp.addEventListener('change',function(e){
+      var f=e.target.files&&e.target.files[0]; if(!f)return;
+      var r=new FileReader(); r.onload=function(ev){setLogo(t,ev.target.result);}; r.readAsDataURL(f);
+    });
+  });
+}
+function setLogo(t,url){
+  if(t==='unique') logoUnique=url; else logoCli=url;
+  var img=document.getElementById('prev-logo-'+t);
+  var txt=document.getElementById('txt-logo-'+t);
+  var slot=document.getElementById('slot-'+t);
+  var rm=document.getElementById('rm-'+t);
+  if(img){img.src=url;img.style.display='block';}
+  if(txt) txt.style.display='none';
+  if(slot) slot.classList.add('ok');
+  if(rm) rm.style.display='block';
+}
+function remLogo(t){
+  if(t==='unique') logoUnique=null; else logoCli=null;
+  var img=document.getElementById('prev-logo-'+t);
+  var txt=document.getElementById('txt-logo-'+t);
+  var slot=document.getElementById('slot-'+t);
+  var rm=document.getElementById('rm-'+t);
+  if(img){img.src='';img.style.display='none';}
+  if(txt) txt.style.display='';
+  if(slot) slot.classList.remove('ok');
+  if(rm) rm.style.display='none';
+}
+
+// ---- EQUIPAMENTOS GERAIS ----
+function buildEquip(){
+  var tb=document.getElementById('equip-body');
+  EQUIPS.forEach(function(eq,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td style="font-weight:600;font-size:0.82rem">'+eq+'</td>'+
+      '<td><select id="eq_ex_'+i+'"><option value="">—</option><option>Sim</option><option>Não</option></select></td>'+
+      '<td><input type="text" id="eq_qtd_'+i+'" placeholder="—"></td>'+
+      '<td><input type="text" id="eq_val_'+i+'" placeholder="Ex: 12/2025"></td>'+
+      '<td><select id="eq_cons_'+i+'"><option value="">—</option><option>Bom</option><option>Regular</option><option>Ruim</option></select></td>';
+    tb.appendChild(tr);
+  });
+}
+
+// ---- SETOR ----
+function addSetor(){
+  setorCount++;
+  var id = setorCount;
+  var div = document.createElement('div');
+  div.className = 'setor-card';
+  div.id = 'setor-'+id;
+  div.innerHTML = buildSetorHTML(id);
+  document.getElementById('setores-container').appendChild(div);
+  // attach risco listeners
+  Object.keys(RISCOS).forEach(function(k){
+    var r=RISCOS[k];
+    r.agents.forEach(function(a,ai){
+      var inp=document.getElementById('sr_'+id+'_'+k+'_'+ai);
+      if(inp) inp.addEventListener('change',function(){
+        var lbl=this.parentElement;
+        ['fis','qui','bio','erg','mec'].forEach(function(c){ lbl.classList.remove('sel-'+c); });
+        if(this.checked) lbl.classList.add('sel-'+r.cls);
+      });
+    });
+  });
+  // attach EPI listeners
+  EPI_LIST.forEach(function(ep,ei){
+    var lbl=document.getElementById('sepi_'+id+'_'+ei);
+    var inp=lbl?lbl.querySelector('input'):null;
+    if(inp) inp.addEventListener('change',function(){ lbl.classList.toggle('sel',this.checked); });
+  });
+  // attach checkbox listeners for ambiente
+  AMB_GRUPOS.forEach(function(g){
+    var grp=document.getElementById('scb_'+id+'_'+g.key);
+    if(!grp) return;
+    grp.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      cb.addEventListener('change',function(){
+        var lbl=this.parentElement;
+        lbl.classList.toggle('sel',this.checked);
+        // show/hide outros
+        if(this.value==='Outros'){
+          var oi=document.getElementById('soutros_'+id+'_'+g.key);
+          if(oi) oi.classList.toggle('show',this.checked);
+        }
+      });
+    });
+  });
+}
+
+function buildSetorHTML(id){
+  var h='<div class="setor-card-hdr">'+
+    '<h3>🏭 Setor #'+id+' — <input type="text" id="snome_'+id+'" placeholder="Nome do setor (ex: Produção, Administrativo...)" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:4px 8px;font-size:0.85rem;width:260px;display:inline-block;font-family:inherit;"></h3>'+
+    '<button class="setor-rm-btn" onclick="remSetor('+id+')">✕ Remover</button>'+
+  '</div>';
+  h+='<div class="setor-card-body">';
+
+  // 1. DESCRIÇÃO DO AMBIENTE
+  h+='<div class="sub-sec"><div class="sub-sec-titulo">🏢 Descrição do Ambiente</div>';
+  h+='<div style="display:flex;flex-direction:column;gap:10px;">';
+  AMB_GRUPOS.forEach(function(g){
+    h+='<div><label class="lbl">'+g.label+'</label><div class="cbgroup" id="scb_'+id+'_'+g.key+'">';
+    g.opts.forEach(function(o){
+      h+='<label class="cboption"><input type="checkbox" value="'+o+'"> '+o+'</label>';
+    });
+    h+='</div><input type="text" class="outros-inp" id="soutros_'+id+'_'+g.key+'" placeholder="Descreva..."></div>';
+  });
+  h+='</div></div>';
+
+  // 2. FUNÇÕES EXISTENTES
+  h+='<div class="sub-sec"><div class="sub-sec-titulo">👷 Funções Existentes no Setor</div>';
+  h+='<textarea id="sfunc_'+id+'" rows="2" placeholder="Ex: Operador de máquina, Almoxarife, Auxiliar de produção..."></textarea></div>';
+
+  // 3. MÁQUINAS E EQUIPAMENTOS
+  h+='<div class="sub-sec"><div class="sub-sec-titulo">⚙️ Máquinas e Equipamentos</div>';
+  h+='<textarea id="smaq_'+id+'" rows="2" placeholder="Liste as máquinas e equipamentos existentes neste setor..."></textarea></div>';
+
+  // 4. RISCOS
+  h+='<div class="sub-sec"><div class="sub-sec-titulo">⚠️ Quadro de Riscos</div>';
+  Object.keys(RISCOS).forEach(function(k){
+    var r=RISCOS[k];
+    h+='<div class="risco-group"><div class="risco-titulo rt-'+r.cls+'">'+r.label+'</div>';
+    h+='<div class="ragent">';
+    r.agents.forEach(function(a,ai){
+      h+='<label id="srl_'+id+'_'+k+'_'+ai+'"><input type="checkbox" id="sr_'+id+'_'+k+'_'+ai+'" value="'+a+'"> '+a+'</label>';
+    });
+    h+='</div>';
+    h+='<textarea id="scomp_'+id+'_'+k+'" rows="1" style="margin-top:5px;font-size:0.8rem;border-color:#E5E7EB;background:#FAFAFA;" placeholder="Complemento sobre '+r.label.toLowerCase()+'..."></textarea>';
+    h+='</div>';
+  });
+  h+='</div>';
+
+  // 5. EPIs
+  h+='<div class="sub-sec"><div class="sub-sec-titulo">🦺 EPIs Utilizados</div>';
+  h+='<div class="epi-grid">';
+  EPI_LIST.forEach(function(ep,ei){
+    h+='<label class="epi-item" id="sepi_'+id+'_'+ei+'"><input type="checkbox" value="'+ep+'"> '+ep+'</label>';
+  });
+  h+='</div>';
+  h+='<div style="margin-top:8px"><label class="lbl">EPIs adicionais</label>';
+  h+='<input type="text" id="sepi_outros_'+id+'" placeholder="Outros EPIs não listados..."></div>';
+  h+='</div>';
+
+  h+='</div>';// setor-card-body
+  return h;
+}
+
+function remSetor(id){
+  var el=document.getElementById('setor-'+id);
+  if(el) el.remove();
+}
+
+function getSetorData(id){
+  var nome=(document.getElementById('snome_'+id)||{}).value||'Setor #'+id;
+  var func=(document.getElementById('sfunc_'+id)||{}).value||'';
+  var maq=(document.getElementById('smaq_'+id)||{}).value||'';
+
+  // ambiente
+  var amb={};
+  AMB_GRUPOS.forEach(function(g){
+    var grp=document.getElementById('scb_'+id+'_'+g.key);
+    var vals=[];
+    if(grp) grp.querySelectorAll('input:checked').forEach(function(el){ vals.push(el.value); });
+    var oi=document.getElementById('soutros_'+id+'_'+g.key);
+    if(oi&&oi.value) vals.push('Outros: '+oi.value);
+    amb[g.label]=vals;
+  });
+
+  // riscos
+  var riscos={};
+  Object.keys(RISCOS).forEach(function(k){
+    var agents=[];
+    var r=RISCOS[k];
+    r.agents.forEach(function(a,ai){
+      var inp=document.getElementById('sr_'+id+'_'+k+'_'+ai);
+      if(inp&&inp.checked) agents.push(a);
+    });
+    var comp=(document.getElementById('scomp_'+id+'_'+k)||{}).value||'';
+    riscos[k]={agents:agents,comp:comp};
+  });
+
+  // epis
+  var epis=[];
+  EPI_LIST.forEach(function(ep,ei){
+    var lbl=document.getElementById('sepi_'+id+'_'+ei);
+    var inp=lbl?lbl.querySelector('input'):null;
+    if(inp&&inp.checked) epis.push(ep);
+  });
+  var epiOutros=(document.getElementById('sepi_outros_'+id)||{}).value||'';
+  if(epiOutros) epis.push(epiOutros);
+
+  return {nome:nome,func:func,maq:maq,amb:amb,riscos:riscos,epis:epis};
+}
+
+function getAllSetores(){
+  var res=[];
+  var cards=document.querySelectorAll('.setor-card');
+  cards.forEach(function(c){
+    var id=parseInt(c.id.replace('setor-',''));
+    if(!isNaN(id)) res.push(getSetorData(id));
+  });
+  return res;
+}
+
+// ---- FOTOS ----
+function buildFotos(){
+  var grid=document.getElementById('fotogrid');
+  for(var i=0;i<10;i++){
+    (function(idx){
+      var slot=document.createElement('div'); slot.className='fslot'; slot.id='fs'+idx;
+      var lbl=document.createElement('label'); lbl.className='flbl'; lbl.htmlFor='fi'+idx;
+      lbl.innerHTML='<span class="ico2">📷</span><b>Foto '+(idx+1)+'</b><small>Galeria ou câmera</small>';
+      slot.appendChild(lbl);
+      var inp=document.createElement('input');
+      inp.type='file'; inp.accept='image/*'; inp.id='fi'+idx;
+      inp.style.cssText='position:absolute;opacity:0;width:0;height:0;';
+      slot.appendChild(inp);
+      var prev=document.createElement('div'); prev.className='fprev'; prev.id='fp'+idx;
+      prev.innerHTML='<img id="fimg'+idx+'" src="" alt=""><div class="fleg"><div class="fn">Foto '+(idx+1)+'</div><input type="text" id="fleg'+idx+'" placeholder="Legenda..."></div>';
+      slot.appendChild(prev);
+      var rm=document.createElement('button'); rm.className='frm'; rm.textContent='✕'; rm.type='button';
+      rm.addEventListener('click',function(){ remFoto(idx); });
+      slot.appendChild(rm);
+      grid.appendChild(slot);
+      inp.addEventListener('change',function(e){
+        var f=e.target.files&&e.target.files[0]; if(!f)return;
+        var r=new FileReader();
+        r.onload=function(ev){
+          fotos[idx].d=ev.target.result;
+          document.getElementById('fimg'+idx).src=ev.target.result;
+          lbl.style.display='none'; prev.style.display='flex'; slot.classList.add('ok');
+          document.getElementById('fleg'+idx).addEventListener('input',function(){ fotos[idx].l=this.value; });
+          updFBdg();
+        };
+        r.readAsDataURL(f);
+      });
+    })(i);
+  }
+}
+function remFoto(idx){
+  fotos[idx].d=null; fotos[idx].l='';
+  document.getElementById('fimg'+idx).src='';
+  document.getElementById('fleg'+idx).value='';
+  document.getElementById('fi'+idx).value='';
+  document.getElementById('fs'+idx).querySelector('.flbl').style.display='';
+  document.getElementById('fp'+idx).style.display='none';
+  document.getElementById('fs'+idx).classList.remove('ok');
+  updFBdg();
+}
+function updFBdg(){
+  var n=fotos.filter(function(f){return f.d;}).length;
+  document.getElementById('fbdg').textContent=n+' / 10';
+}
+
+// ---- HELPERS ----
+function v(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+
+// ---- CABEÇALHO ----
+function cabecalho(dt,rev){
+  var h='<div class="pghdr"><div class="pghdr-inner">';
+  if(logoUnique) h+='<img class="plogo" src="'+logoUnique+'" alt="Unique">';
+  else h+='<div style="width:52px;flex-shrink:0"></div>';
+  h+='<div class="pghdr-txt">'+
+    '<h1>RELATÓRIO DE VISITA TÉCNICA – LEVANTAMENTO DE RISCOS</h1>'+
+    '<div class="linha1">Rua Guilhermino Rezende, 451 – Salgado Filho – Aracaju/SE &nbsp;&nbsp;|&nbsp;&nbsp; CNPJ: 27.240.528/0001-94</div>'+
+    '<div class="linha2">E-mail: unique@uniqueconsultoria.net &nbsp;&nbsp;|&nbsp;&nbsp; Telefone: (79) 99678-3734</div>'+
+  '</div>';
+  if(logoCli) h+='<img class="pclilogo" src="'+logoCli+'" alt="Cliente">';
+  else h+='<div style="width:52px;flex-shrink:0"></div>';
+  h+='</div><div class="pghdr-faixa">Data: '+dt+' &nbsp;&nbsp;|&nbsp;&nbsp; Revisão: '+rev+'</div></div>';
+  return h;
+}
+
+// ---- MONTAR HTML ----
+function montarHTML(){
+  var emp=v('f_emp')||'—', unid=v('f_unid')||'—', func=v('f_func')||'—';
+  var end=v('f_end')||'—', acomp=v('f_acomp')||'—';
+  var dv=v('f_data'); var dt=dv?dv.split('-').reverse().join('/'):'—';
+  var rev=v('f_rev')||'00';
+  var nome=v('f_resp_nome')||RESP_NOME;
+  var cargo=v('f_resp_cargo')||RESP_CARGO;
+  var reg=v('f_resp_reg')||RESP_REG;
+  var condAmb=v('f_cond_amb')||'—';
+  var obs=v('f_obs')||'—';
+  var setores=getAllSetores();
+  var equips=EQUIPS.map(function(eq,i){
+    return {nome:eq,
+      existe:(document.getElementById('eq_ex_'+i)||{}).value||'',
+      qtd:(document.getElementById('eq_qtd_'+i)||{}).value||'',
+      val:(document.getElementById('eq_val_'+i)||{}).value||'',
+      cons:(document.getElementById('eq_cons_'+i)||{}).value||''};
+  });
+
+  var h='', sn=1;
+
+  // 1. IDENTIFICAÇÃO
+  h+='<div class="psec">'+(sn++)+'. IDENTIFICAÇÃO DA EMPRESA</div>';
+  h+='<div class="pcmps pcmps-1col"><div class="pcmp"><strong>Empresa</strong><span>'+emp+'</span></div></div>';
+  h+='<div class="pcmps pcmps-3col"><div class="pcmp"><strong>Unidade</strong><span>'+unid+'</span></div>'+
+    '<div class="pcmp"><strong>Nº Funcionários</strong><span>'+func+'</span></div>'+
+    '<div class="pcmp"><strong>Data da Visita</strong><span>'+dt+'</span></div></div>';
+  h+='<div class="pcmps pcmps-1col"><div class="pcmp"><strong>Endereço</strong><span>'+end+'</span></div></div>';
+  h+='<div class="pcmps"><div class="pcmp"><strong>Acompanhante</strong><span>'+acomp+'</span></div>'+
+    '<div class="pcmp"><strong>Revisão</strong><span>'+rev+'</span></div></div>';
+  h+='<div class="pcmps"><div class="pcmp"><strong>Responsável Técnico</strong><span>'+nome+'</span></div>'+
+    '<div class="pcmp"><strong>Cargo / Registro</strong><span>'+cargo+' · '+reg+'</span></div></div>';
+
+  // 2. CONDIÇÕES GERAIS
+  h+='<div class="psec">'+(sn++)+'. CONDIÇÕES GERAIS DOS AMBIENTES</div>';
+  h+='<div class="psec-txt">'+condAmb+'</div>';
+
+  // 3. EQUIPAMENTOS
+  h+='<div class="psec">'+(sn++)+'. EQUIPAMENTOS DE SEGURANÇA</div>';
+  h+='<table class="ptbl"><thead><tr><th>Equipamento</th><th>Existe?</th><th>Qtd / Área m²</th><th>Data de Validade</th><th>Estado</th></tr></thead><tbody>';
+  equips.forEach(function(eq){
+    h+='<tr><td>'+eq.nome+'</td><td>'+eq.existe+'</td><td>'+eq.qtd+'</td><td>'+eq.val+'</td><td>'+eq.cons+'</td></tr>';
+  });
+  h+='</tbody></table>';
+
+  // 4. SETORES
+  h+='<div class="psec">'+(sn++)+'. AVALIAÇÃO POR SETOR</div>';
+  if(setores.length===0){
+    h+='<div class="psec-txt">Nenhum setor informado.</div>';
+  } else {
+    setores.forEach(function(s,si){
+      h+='<div class="p-setor-bloco">';
+      h+='<div class="p-setor-hdr">Setor '+(si+1)+': '+s.nome+'</div>';
+      h+='<div class="p-setor-body">';
+
+      // Ambiente
+      h+='<div class="pssec">Descrição do Ambiente</div>';
+      h+='<table class="ptbl" style="margin-top:0"><thead><tr><th style="width:25%">Elemento</th><th>Características</th></tr></thead><tbody>';
+      Object.keys(s.amb).forEach(function(k){
+        var vals=s.amb[k];
+        h+='<tr><td style="font-weight:bold">'+k+'</td><td>'+(vals.length?vals.join(', '):'Não informado')+'</td></tr>';
+      });
+      h+='</tbody></table>';
+
+      // Funções
+      if(s.func){
+        h+='<div class="pssec" style="margin-top:6px">Funções Existentes</div>';
+        h+='<div style="padding:5px 8px;font-size:8.5pt;background:#F9FAFB;border:1px solid #E5E7EB;border-top:none">'+s.func+'</div>';
+      }
+
+      // Máquinas
+      if(s.maq){
+        h+='<div class="pssec" style="margin-top:6px">Máquinas e Equipamentos</div>';
+        h+='<div style="padding:5px 8px;font-size:8.5pt;background:#F9FAFB;border:1px solid #E5E7EB;border-top:none">'+s.maq+'</div>';
+      }
+
+      // Riscos
+      h+='<div class="pssec" style="margin-top:6px">Quadro de Riscos</div>';
+      h+='<div style="border:1px solid #D1D5DB;border-top:none">';
+      Object.keys(RISCOS).forEach(function(k){
+        var r=RISCOS[k];
+        var agents=(s.riscos[k]&&s.riscos[k].agents)||[];
+        var comp=(s.riscos[k]&&s.riscos[k].comp)||'';
+        h+='<div style="border-bottom:1px solid #E5E7EB;padding:4px 7px">'+
+          '<span class="prisco-tit pr-'+r.cls+'">'+r.label+'</span>'+
+          '<div class="prisco-agentes">'+(agents.length?agents.join(' · '):'<span style="color:#9CA3AF">Nenhum agente identificado</span>')+'</div>'+
+          (comp?'<div style="margin-top:3px;font-size:7.5pt;padding:3px 6px;background:#F9FAFB;border-left:3px solid #D1D5DB"><strong>Complemento:</strong> '+comp+'</div>':'')+
+        '</div>';
+      });
+      h+='</div>';
+
+      // EPIs
+      if(s.epis.length){
+        h+='<div class="pssec" style="margin-top:6px">EPIs Utilizados</div>';
+        h+='<div style="padding:5px 8px;font-size:8.5pt;background:#F9FAFB;border:1px solid #E5E7EB;border-top:none">'+s.epis.join(' · ')+'</div>';
+      }
+
+      h+='</div></div>'; // p-setor-body / p-setor-bloco
+    });
+  }
+
+  // 5. FOTOS
+  var fts=fotos.filter(function(f){return f.d;});
+  h+='<div class="psec">'+(sn++)+'. REGISTRO FOTOGRÁFICO</div>';
+  if(fts.length){
+    h+='<div class="pfgrid">';
+    fotos.forEach(function(f,fi){
+      if(!f.d) return;
+      h+='<div class="pfi"><img src="'+f.d+'"><div class="pfic"><strong>Foto '+(fi+1)+'</strong><span>'+(f.l||'Sem legenda')+'</span></div></div>';
+    });
+    h+='</div>';
+  } else {
+    h+='<div class="psec-txt">Nenhuma foto registrada.</div>';
+  }
+
+  // 6. OBSERVAÇÕES
+  h+='<div class="psec">'+(sn++)+'. OBSERVAÇÕES GERAIS</div>';
+  h+='<div class="psec-txt">'+obs+'</div>';
+
+  // 7. RESPONSABILIDADE
+  h+='<div class="psec">'+(sn++)+'. RESPONSABILIDADE TÉCNICA</div>';
+  h+='<div class="psec-txt">Este relatório representa as condições observadas durante a visita técnica realizada na data indicada.</div>';
+  h+='<div class="passig">'+
+    '<div class="pline"><p style="margin-bottom:30px">&nbsp;</p><p><strong>'+nome+'</strong></p><p>'+cargo+'</p><p>'+reg+'</p><p style="margin-top:4px;color:#6B7280;font-size:7.5pt">Vistoriador</p></div>'+
+    '<div class="pline"><p style="margin-bottom:30px">&nbsp;</p><p><strong>'+acomp+'</strong></p><p style="color:#6B7280;font-size:7.5pt">Acompanhante</p></div>'+
+    '<div class="pline"><p style="margin-bottom:30px">&nbsp;</p><p style="color:#6B7280;font-size:7.5pt">Vistoriador (2)</p></div>'+
+  '</div>';
+  h+='<div class="pfoot"><span>Unique Consultoria · unique@uniqueconsultoria.net · (79) 99678-3734</span><span>Data: '+dt+' · Rev: '+rev+'</span></div>';
+  return h;
+}
+
+// ---- AÇÕES ----
+function previa(){
+  var dv=v('f_data'); var dt=dv?dv.split('-').reverse().join('/'):'—'; var rev=v('f_rev')||'00';
+  var pa=document.getElementById('parea');
+  pa.innerHTML='<table class="phdr-tbl" style="width:100%;border-collapse:collapse">'+
+    '<thead><tr><td style="padding:0">'+cabecalho(dt,rev)+'</td></tr></thead>'+
+    '<tbody><tr><td style="padding:0;vertical-align:top">'+montarHTML()+'</td></tr></tbody></table>';
+  pa.style.display='block';
+  document.getElementById('preview-box').style.display='block';
+  document.getElementById('btn-area').style.display='none';
+  document.getElementById('preview-box').scrollIntoView({behavior:'smooth'});
+}
+function fecharPrevia(){
+  document.getElementById('parea').style.display='none';
+  document.getElementById('preview-box').style.display='none';
+  document.getElementById('btn-area').style.display='flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gerarPDF(){
+  var dv=v('f_data'); var dt=dv?dv.split('-').reverse().join('/'):'—'; var rev=v('f_rev')||'00';
+  var pa=document.getElementById('parea');
+  pa.innerHTML='<table class="phdr-tbl" style="width:100%;border-collapse:collapse">'+
+    '<thead><tr><td style="padding:0">'+cabecalho(dt,rev)+'</td></tr></thead>'+
+    '<tbody><tr><td style="padding:0;vertical-align:top">'+montarHTML()+'</td></tr></tbody></table>';
+  pa.style.display='block';
+  setTimeout(function(){ window.print(); setTimeout(function(){ pa.style.display='none'; },1500); },300);
+}
+
+// ---- INIT ----
+setupLogos();
+buildEquip();
+buildFotos();
+addSetor(); // começa com 1 setor
+</script>
+</body>
+</html>
